@@ -17,7 +17,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -26,19 +26,19 @@
 <!-- ============ HEADER / NAV ============ -->
 <header class="site-header" id="siteHeader">
   <div class="header-inner">
-    <a href="#home" class="brand">
+    <a href="#home" class="brand" aria-label="Fuller Architecture, back to top">
       <img class="brand-mark" src="images/fuller-architecture-mark.jpg" alt="">
-      <span class="brand-wordmark">
-        <span class="brand-name">Fuller</span>
-        <span class="brand-sub">Architecture</span>
-      </span>
+      <!-- Stacked wordmark (after the business card): ARCHITECTURE is forced to the
+           exact width of FULLER, and the two lines together match the square's height. -->
+      <svg class="brand-wordmark" viewBox="0 0 300 100" aria-hidden="true" focusable="false">
+        <text class="brand-name" x="-4" y="49" textLength="304" lengthAdjust="spacing">FULLER</text>
+        <text class="brand-sub" x="0" y="100" textLength="303.1" lengthAdjust="spacingAndGlyphs">ARCHITECTURE</text>
+      </svg>
     </a>
     <nav class="main-nav" id="mainNav" aria-label="Main navigation">
       <a href="#home" class="nav-link active">Home</a>
-      <a href="#portfolio" class="nav-link">Portfolio</a>
       <a href="#about" class="nav-link">About</a>
       <a href="#clients" class="nav-link">Clients</a>
-      <a href="#news" class="nav-link">News</a>
       <a href="#contact" class="nav-link">Contact</a>
       <a href="tel:3367510400" class="nav-phone">336.751.0400</a>
     </nav>
@@ -58,11 +58,11 @@
     <h1 class="hero-title" id="heroTitle">Places made for <em>belonging.</em></h1>
     <p class="hero-tagline">Thoughtful architecture for the places where communities gather, worship, learn, work and grow across North Carolina.</p>
     <div class="hero-actions">
-      <a href="#portfolio" class="btn btn-solid">View Our Work</a>
+      <a href="#about" class="btn btn-solid">About the Firm</a>
       <a href="#contact" class="btn btn-outline">Get In Touch</a>
     </div>
   </div>
-  <a href="#portfolio" class="hero-scroll" aria-label="Scroll to portfolio"><span></span></a>
+  <a href="#about" class="hero-scroll" aria-label="Scroll to About"><span></span></a>
 </section>
 
 <!-- ============ STATS BAND ============ -->
@@ -85,20 +85,9 @@
   </div>
 </section>
 
-<!-- ============ PORTFOLIO ============ -->
-<section class="section portfolio" id="portfolio">
-  <div class="section-head">
-    <p class="section-kicker">Selected Work</p>
-    <h2 class="section-title">Portfolio</h2>
-    <p class="section-lede">Explore a client-selected portfolio spanning worship, education, veterinary care, healthcare, civic life and community gathering places.</p>
-  </div>
-  <div class="filter-bar" id="filterBar" role="tablist" aria-label="Filter projects by category"></div>
-  <p class="project-results" id="projectResults" role="status" aria-live="polite"></p>
-  <div class="project-grid" id="projectGrid"></div>
-  <div class="portfolio-more">
-    <button class="btn btn-dark" id="showMoreProjects" type="button">Show More Projects</button>
-  </div>
-</section>
+<!-- Portfolio and In the News sections are parked for now. Their code,
+     data/projects.js and data/news.js are kept so they can be restored later;
+     see README "Restoring the parked sections". -->
 
 <!-- ============ ABOUT ============ -->
 <section class="section about" id="about">
@@ -150,6 +139,14 @@
         </div>
       </article>
       <article class="team-card">
+        <img src="images/team/kristina-gartley.jpg" alt="Kristina Gartley" loading="lazy">
+        <div class="team-card-copy">
+          <p class="team-role">Architectural &amp; Interior Designer</p>
+          <h3>Kristina Gartley</h3>
+          <p>Kristina works across architecture and interiors to shape cohesive, human-centered environments where function, material and character feel considered as one.</p>
+        </div>
+      </article>
+      <article class="team-card">
         <img src="images/team/riann-adams.jpg" alt="Riann Adams" loading="lazy">
         <div class="team-card-copy">
           <p class="team-role">Project Manager</p>
@@ -167,11 +164,11 @@
         </div>
       </article>
       <article class="team-card">
-        <img src="images/team/kristina-gartley.jpg" alt="Kristina Gartley" loading="lazy">
+        <img src="images/team/matthew-wooten.jpg" alt="Matthew Wooten" loading="lazy">
         <div class="team-card-copy">
-          <p class="team-role">Architectural &amp; Interior Designer</p>
-          <h3>Kristina Gartley</h3>
-          <p>Kristina works across architecture and interiors to shape cohesive, human-centered environments where function, material and character feel considered as one.</p>
+          <p class="team-role">Architectural Designer</p>
+          <h3>Matthew Wooten</h3>
+          <p>Matt supports the studio with 3D modeling and visualization, design development and the drafting of construction documents. A Building Sciences graduate of Appalachian State University and first-place winner of the 2023 NCMCA Masonry Design Competition, he joined the firm in 2024.</p>
         </div>
       </article>
     </div>
@@ -206,19 +203,6 @@
   </div>
 </section>
 
-<!-- ============ IN THE NEWS ============ -->
-<section class="section news" id="news">
-  <div class="section-head">
-    <p class="section-kicker">Press &amp; Recognition</p>
-    <h2 class="section-title">In the News</h2>
-    <p class="section-lede">Coverage of our work from local news outlets and community partners.</p>
-  </div>
-  <div class="news-grid" id="newsGrid"></div>
-  <p class="news-membership">Fuller Architecture is a proud member of the
-    <a href="https://business.daviechamber.com/list/member/fuller-architecture-1888" target="_blank" rel="noopener">Davie County Chamber of Commerce</a>.
-  </p>
-</section>
-
 <!-- ============ CONTACT ============ -->
 <section class="section contact" id="contact">
   <div class="section-head">
@@ -240,7 +224,7 @@
       </div>
       <div class="contact-card">
         <h3>Call</h3>
-        <p>Office: <a href="tel:3367510400">336.751.0400</a><br>Mobile: <a href="tel:3365289592">336.528.9592</a></p>
+        <p class="contact-phones">Office: <a href="tel:3367510400">336.751.0400</a><br>Mobile: <a href="tel:3365289592">336.528.9592</a></p>
       </div>
       <div class="contact-card">
         <h3>Follow</h3>
@@ -257,7 +241,7 @@
            are sent yet. See README "Launch checklist" to activate. -->
       <form id="contactForm" action="#" method="POST" data-disabled="true" aria-describedby="formAvailability">
         <input type="hidden" name="_subject" value="New inquiry from fullerarchitecture.com">
-        <input type="hidden" name="_next" value="https://seangartley-spouse-ai.github.io/fuller-architecture-website/?sent=1#contact">
+        <input type="hidden" name="_next" value="https://fullerarchitecture.com/?sent=1#contact">
         <input type="hidden" name="_captcha" value="false">
         <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-row">
@@ -298,38 +282,14 @@
     </div>
     <nav class="footer-nav" aria-label="Footer navigation">
       <a href="#home">Home</a>
-      <a href="#portfolio">Portfolio</a>
       <a href="#about">About</a>
       <a href="#clients">Clients</a>
-      <a href="#news">News</a>
       <a href="#contact">Contact</a>
     </nav>
-    <p class="footer-legal">&copy; <span id="year"></span> Fuller Architecture, Inc. &middot; 68 Court Square, Suite 200, Mocksville, NC 27028 &middot; 336.751.0400</p>
+    <p class="footer-legal">&copy; <span id="year"></span> Fuller Architecture, Inc. &middot; 68 Court Square, Suite 200, Mocksville, NC 27028 &middot; <a class="footer-phone" href="tel:3367510400">336.751.0400</a></p>
   </div>
 </footer>
 
-<!-- ============ PROJECT MODAL ============ -->
-<div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-  <div class="modal-backdrop" data-close></div>
-  <div class="modal-panel" tabindex="-1">
-    <button class="modal-close" data-close aria-label="Close project">&times;</button>
-    <div class="modal-gallery">
-      <button class="gallery-nav prev" id="galleryPrev" aria-label="Previous image">&#8249;</button>
-      <img id="modalImage" alt="">
-      <button class="gallery-nav next" id="galleryNext" aria-label="Next image">&#8250;</button>
-    </div>
-    <div class="modal-thumbs" id="modalThumbs"></div>
-    <div class="modal-info">
-      <p class="modal-category" id="modalCategory"></p>
-      <h3 id="modalTitle"></h3>
-      <p class="modal-location" id="modalLocation"></p>
-      <p class="modal-desc" id="modalDesc"></p>
-    </div>
-  </div>
-</div>
-
-<script src="data/projects.js"></script>
-<script src="data/news.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
